@@ -6,6 +6,7 @@ declare module '*.scss' {
       google: {
         translate: any;
       };
+      dataLayer?: Record<string, unknown>[];
     }
   }
   export default content;

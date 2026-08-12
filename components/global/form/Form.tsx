@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import useLocale from 'hooks/useLocale';
 import styles from './Form.module.scss';
 import Button from 'components/global/button/Button';
@@ -18,6 +18,7 @@ const Form = () => {
   const [preferredContact, setPreferredContact] = useState('');
   const [message, setMessage] = useState('');
 
+  const isSubmittingRef = useRef(false);
   const router = useRouter();
   const { lang } = useLocale();
 
@@ -397,6 +398,9 @@ const Form = () => {
     const hasError = Object.values(newErrors).some((error) => error !== '');
 
     if (!hasError) {
+      if (isSubmittingRef.current) return;
+      isSubmittingRef.current = true;
+
       const sanitizedMessage = sanitizeInput(message);
 
       const submitBtn = document.querySelector('.submitButton');
@@ -439,6 +443,20 @@ const Form = () => {
         submitBtn.innerHTML = lang.formSent;
         submitBtn.classList.add('submitted');
 
+        // GTM conversion tracking
+        try {
+          const pathname = window.location.pathname;
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'generate_lead',
+            form_name: pathname.includes('/contact') ? 'contact' : 'rfq',
+            form_location: pathname,
+            site: 'armored-swat.com',
+          });
+        } catch (e) {
+          // no-op — analytics must never break the success UX
+        }
+
         // Reset form fields
         setFullname('');
         setEmail('');
@@ -459,6 +477,8 @@ const Form = () => {
         submitBtn.classList.remove('submiting');
         submitBtn.innerHTML = lang.error;
         submitBtn.classList.add('error');
+      } finally {
+        isSubmittingRef.current = false;
       }
 
       setTimeout(() => {
