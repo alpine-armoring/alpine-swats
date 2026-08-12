@@ -453,7 +453,7 @@ const Form = () => {
             form_location: pathname,
             site: 'armored-swat.com',
           });
-        } catch (e) {
+        } catch {
           // no-op — analytics must never break the success UX
         }
 
