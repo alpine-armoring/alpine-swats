@@ -68,7 +68,7 @@ const Form = () => {
 
   useEffect(() => {
     if (router.asPath.includes('rental-vehicles')) {
-      setInquiry(lang.rentalVehicles);
+      setInquiry(lang.formInquiryRentingSWATTrucks);
     }
   }, [router.asPath]);
 
@@ -623,10 +623,33 @@ const Form = () => {
         <Dropdown
           label={`${lang.formCustomerType}`}
           options={[
-            lang.formCustomerTypeUSGovernment,
-            lang.formCustomerTypeForeignGovernment,
-            lang.formCustomerTypePrivate,
-            lang.formCustomerTypeIndividual,
+            {
+              label: lang.formCustomerTypeUSGovernment,
+              subOptions: [
+                lang.formCustomerTypeUSMilitary,
+                lang.formCustomerTypeFederalGovernment,
+                lang.formCustomerTypeStateGovernment,
+                lang.formCustomerTypeCountyGovernment,
+                lang.formCustomerTypeCityGovernment,
+                lang.formCustomerTypeSheriffs,
+              ],
+            },
+            {
+              label: lang.formCustomerTypeForeignGovernment,
+              subOptions: [
+                lang.formCustomerTypeForeignGovernmentMilitary,
+                lang.formCustomerTypeForeignGovernmentNonMilitary,
+              ],
+            },
+            lang.formCustomerTypeBusiness,
+            {
+              label: lang.formCustomerTypePrivateIndividual,
+              subOptions: [
+                lang.formCustomerTypeUSResident,
+                lang.formCustomerTypeNonUSResident,
+              ],
+            },
+            lang.formCustomerTypeBroker,
             lang.formCustomerTypeNGO,
             lang.formCustomerTypeOther,
           ]}
@@ -644,11 +667,18 @@ const Form = () => {
         <Dropdown
           label={`${lang.formInquiry}`}
           options={[
-            lang.formInquirySUVs,
-            lang.formInquirySWAT,
-            lang.formInquiryRiot,
-            lang.formInquiryCIT,
-            lang.rentalVehicles,
+            {
+              label: lang.formInquiryPoliceLawEnforcement,
+              subOptions: [
+                lang.formInquirySWAT,
+                lang.formInquiryTacticalVans,
+                lang.formInquiryAllOfTheAbove,
+                lang.formInquiryRiot,
+                lang.formInquiryOther,
+              ],
+            },
+            lang.formInquiryRentingSWATTrucks,
+            lang.formInquiryPreviouslyOwned,
             lang.formInquiryParts,
             lang.formInquiryWarranty,
             lang.formInquiryDealer,
@@ -693,16 +723,53 @@ const Form = () => {
         <Dropdown
           label={`${lang.formHear}`}
           options={[
-            lang.formHearInstagram,
-            lang.formHearFacebook,
-            lang.formHearTikTok,
-            lang.formHearYouTube,
-            lang.formHearSearch,
+            {
+              label: lang.formHearSocialMedia,
+              subOptions: [
+                lang.formHearYouTube,
+                lang.formHearInstagram,
+                lang.formHearTikTok,
+                lang.formHearFacebook,
+                lang.formHearTwitter,
+                lang.formHearLinkedIn,
+                lang.formHearWeChat,
+                lang.formHearSnapchat,
+                lang.formHearReddit,
+                lang.formHearOther,
+              ],
+            },
+            {
+              label: lang.formHearSearchEngines,
+              subOptions: [
+                lang.formHearGoogle,
+                lang.formHearBing,
+                lang.formHearYahoo,
+                lang.formHearDuckDuckGo,
+                lang.formHearBaidu,
+                lang.formHearOther,
+              ],
+            },
+            {
+              label: lang.formHearAI,
+              subOptions: [
+                lang.formHearGemini,
+                lang.formHearChatGPT,
+                lang.formHearClaude,
+                lang.formHearCoPilot,
+                lang.formHearGrok,
+                lang.formHearPerplexity,
+                lang.formHearMetaAI,
+                lang.formHearMistral,
+                lang.formHearDeepSeek,
+              ],
+            },
+            lang.formHearTradeShow,
+            lang.formHearReferral,
             lang.formHearRepeat,
-            lang.formHearEmail,
             lang.formHearThird,
             lang.formHearKnew,
-            lang.formHearReferral,
+            lang.formHearArmoredVehiclesSite,
+            lang.formHearFriend,
             lang.formHearOther,
           ]}
           selectedOption={hear}
