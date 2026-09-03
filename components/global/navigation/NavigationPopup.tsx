@@ -111,12 +111,12 @@ const NavigationPopup = ({ isNavOpen, setNavOpen }: NavigationProps) => {
               1.703.471.0002
             </Link>
             <Link
-              href="mailto:sales@armored-swat.com"
+              href="mailto:info@armored-swat.com"
               className={`${styles.navigationPopup_contact_item}`}
               rel="nofollow noreferrer noopener"
             >
               <MailIcon />
-              sales@armored-swat.com
+              info@armored-swat.com
             </Link>
 
             <div className={`${styles.navigationPopup_contact_item}`}>

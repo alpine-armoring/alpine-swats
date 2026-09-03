@@ -72,12 +72,12 @@ const Footer = (props) => {
                 </li>
                 <li>
                   <Link
-                    href="mailto:sales@armored-swat.com"
+                    href="mailto:info@armored-swat.com"
                     className={`${styles.footer_column_list_item}`}
                     rel="nofollow noreferrer noopener"
                   >
                     <MailIcon color="#2d2d27" />
-                    sales@armored-swat.com
+                    info@armored-swat.com
                   </Link>
                 </li>
                 <li className={`${styles.footer_column_list_item}`}>

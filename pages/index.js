@@ -43,10 +43,10 @@ function Home(props) {
       url: 'https://www.armored-swat.com/',
       sameAs: ['https://www.alpineco.com/'],
       logo: 'https://www.alpineco.com/assets/alpine-armoring-logo-goldbox-curved.png',
-      name: 'Alpine Armoring Rentals',
+      name: 'Armored SWAT & APC Vehicles from Alpine Armoring',
       description:
-        'The largest collection of high-end, luxury armored sedans and SUVs available for rental in the US.',
-      email: 'rental@armored-swat.com',
+        'Next Generation SWAT & APC Armored Vehicles – Worldwide Shipping Available',
+      email: 'info@armored-swat.com',
       telephone: '+1 703 471 0002',
       address: {
         '@type': 'PostalAddress',

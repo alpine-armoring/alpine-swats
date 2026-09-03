@@ -2,7 +2,10 @@ import { getPageData } from 'hooks/api';
 import CustomMarkdown from 'components/CustomMarkdown';
 
 function Privacy(props) {
-  const text = props?.pageData?.text;
+  const text = props?.pageData?.text?.replace(
+    /info@alpineco\.com/g,
+    'info@armored-swat.com'
+  );
 
   return (
     <>
@@ -25,9 +28,6 @@ export async function getStaticProps() {
   pageData = pageData.data?.attributes || null;
 
   const seoData = pageData?.seo || null;
-  if (seoData) {
-    seoData.metaTitle = `Rentals ${seoData.metaTitle}`;
-  }
 
   return {
     props: { pageData, seoData },
