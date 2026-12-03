@@ -769,6 +769,7 @@ const Form = () => {
             lang.formHearThird,
             lang.formHearKnew,
             lang.formHearArmoredVehiclesSite,
+            lang.formHearDupont,
             lang.formHearFriend,
             lang.formHearOther,
           ]}

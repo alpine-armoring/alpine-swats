@@ -73,6 +73,7 @@ export default {
   formHearKnew: 'Ya conozco Alpine Armoring',
   formHearThird: 'Reseña de terceros',
   formHearArmoredVehiclesSite: 'A través del sitio "ArmoredVehicles.com"',
+  formHearDupont: 'duPont Registry',
   formHearFriend: 'Amigo',
   formHearReferral: 'Referencia',
   formHearOther: 'Otro',
